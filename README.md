@@ -4,4 +4,4 @@ I'm building one working AI/ML app a day for 30 days, each solving a real-world 
 
 | Day | Project | Problem it solves | Status |
 | --- | ------- | ----------------- | ------ |
-|     |         |                   |        |
+| 1 | [Data Health Check](day-01-data-health-check) | Catches duplicates, missing values, outliers and redundant columns before a CSV reaches a report | Done |

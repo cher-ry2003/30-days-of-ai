@@ -1,6 +1,10 @@
 """Generate a messy synthetic sales export to test the app with."""
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
+
+OUT = Path(__file__).parent / "sample_data" / "sales_export.csv"
 
 rng = np.random.default_rng(42)
 n = 500
@@ -22,5 +26,6 @@ df.loc[rng.choice(n, 10, replace=False), "discount_pct"] = np.nan
 df.loc[rng.choice(n, 5, replace=False), "units"] = 900               # outliers / typos
 df = pd.concat([df, df.sample(8, random_state=1)], ignore_index=True)  # duplicate rows
 
-df.to_csv("sample_data/sales_export.csv", index=False)
-print(f"Wrote sample_data/sales_export.csv with {len(df)} rows")
+OUT.parent.mkdir(exist_ok=True)
+df.to_csv(OUT, index=False)
+print(f"Wrote {OUT.relative_to(Path(__file__).parent)} with {len(df)} rows")
